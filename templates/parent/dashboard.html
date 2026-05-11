@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Parent Dashboard</title>
+</head>
+
+<body>
+
+<h2>Parent Dashboard</h2>
+
+<h3>Student: {{ student.first_name }} {{ student.last_name }}</h3>
+
+<p>Total Paid: {{ total_paid }}</p>
+
+<h3>Payments</h3>
+<ul>
+    {% for p in payments %}
+        <li>{{ p.amount }} - {{ p.method }}</li>
+    {% endfor %}
+</ul>
+
+<h3>Attendance</h3>
+<ul>
+    {% for a in attendance %}
+        <li>{{ a.date }} - {{ a.status }}</li>
+    {% endfor %}
+</ul>
+
+</body>
+</html>

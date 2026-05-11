@@ -1,0 +1,50 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Payment</title>
+</head>
+
+<body>
+
+<div class="main">
+
+    <div class="topbar">
+        <h1>Add Payment</h1>
+    </div>
+
+    <div class="table-section">
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Student</label>
+            <select name="student">
+
+                {% for s in students %}
+                <option value="{{ s.id }}">
+                    {{ s.first_name }} {{ s.last_name }}
+                </option>
+                {% endfor %}
+
+            </select>
+
+            <br><br>
+
+            <input type="text" name="amount" placeholder="Amount">
+            <input type="text" name="method" placeholder="Method (Cash/M-Pesa)">
+            <input type="text" name="reference" placeholder="Reference">
+
+            <br><br>
+
+            <button type="submit">Save Payment</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

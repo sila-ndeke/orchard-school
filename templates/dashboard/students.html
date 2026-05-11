@@ -1,0 +1,24 @@
+{% extends 'dashboard/base.html' %}
+
+{% block content %}
+
+<h1>Students</h1>
+
+<table border="1" width="100%">
+<tr>
+    <th>Name</th>
+    <th>Admission</th>
+    <th>Grade</th>
+</tr>
+
+{% for s in students %}
+<tr>
+    <td>{{ s.first_name }} {{ s.last_name }}</td>
+    <td>{{ s.admission_number }}</td>
+    <td>{{ s.grade }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}
